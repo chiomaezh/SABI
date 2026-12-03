@@ -685,21 +685,6 @@
       object-fit: contain;
     }
 
-    /* PC only: a slightly larger invisible hover area around the temperature, so the pointer
-       only has to be close to it (not exactly on it) to show Fahrenheit. It is an absolutely
-       positioned pseudo-element, so it does not change the layout or any measurements. */
-    @media (hover: hover) and (pointer: fine) {
-      [data-temp] { position: relative; }
-      [data-temp]::before {
-        content: '';
-        position: absolute;
-        top: -12px;
-        bottom: -12px;
-        left: -8px;
-        right: -10px;
-      }
-    }
-
     /* Clickable retry — only appears in place of the icon when the weather
        fetch has failed. Sized to fill .station-icon exactly (100%/100%), so
        it automatically matches the normal icon's dimensions at every
@@ -1367,35 +1352,11 @@
       panel.classList.add('clock-ready');
     }
 
-    // ── PC only: hovering the temperature shows it in Fahrenheit (calculated, no extra request) ──
-    let currentTempC = null;
-    let tempHovering = false;   // true while the pointer is over the temperature (showing Fahrenheit)
-    let restRowH = null;        // height of the weather row (icon + temperature) at rest, in Celsius
-    let restStationW = null;    // width of the weather block at rest, in Celsius
-    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-    function showTemp(unit) {
-      const el = panel.querySelector('[data-temp]');
-      if (!el || currentTempC === null) return;
-      el.textContent = unit === 'F'
-        ? `${Math.round(currentTempC * 9 / 5 + 32)}°F`
-        : `${Math.round(currentTempC)}°C`;
-      // Re-fit straight away so the new text settles at once instead of at the next clock tick.
-      matchStationRowWidths();
-    }
-
-    const tempHoverEl = panel.querySelector('[data-temp]');
-    tempHoverEl.addEventListener('mouseenter', () => { if (canHover.matches) { tempHovering = true; showTemp('F'); } });
-    tempHoverEl.addEventListener('mouseleave', () => { if (canHover.matches) { tempHovering = false; showTemp('C'); } });
-
     async function updateWeather() {
       try {
         const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LONDON.lat}&longitude=${LONDON.lon}&current=temperature_2m,weather_code,is_day`);
         const data = await res.json();
-        // Keep the unrounded Celsius value so the hover Fahrenheit is converted from the exact
-        // reading (converting the already-rounded figure could come out a degree off).
-        currentTempC = data.current.temperature_2m;
-        const temp = Math.round(currentTempC);
+        const temp = Math.round(data.current.temperature_2m);
         const code = data.current.weather_code;
         const isDay = data.current.is_day === 1;
         panel.querySelector('.station-meta').classList.remove('is-error');
@@ -1406,7 +1367,6 @@
           `<img src="icons/${iconName}.png" alt="" width="256" height="256" onerror="this.style.display='none'">`;
       } catch (e) {
         panel.querySelector('.station-meta').classList.add('is-error');
-        currentTempC = null;
         panel.querySelector('[data-temp]').textContent = '';
         panel.querySelector('[data-icon]').innerHTML =
           `<button type="button" class="station-refresh-btn" aria-label="Retry weather">
@@ -1540,25 +1500,6 @@
           if (isPC && pcScale > 0 && pcScale !== 1) newTempSize += 1 / pcScale;
           metaTemp.style.fontSize = newTempSize + 'px';
         }
-      }
-
-      // PC only: keep the weather row (icon + temperature) exactly the same height whether it shows
-      // Celsius or Fahrenheit. The two strings fit to slightly different font sizes, which changed this
-      // row's height; the block spreads its three rows evenly (space-between), so the time row was
-      // nudged up or down whenever the temperature switched. Locking the height to its resting
-      // (Celsius) value means only the temperature text itself changes.
-      if (isPC && weatherRowEl) {
-        if (!tempHovering || restRowH === null) restRowH = weatherRowEl.getBoundingClientRect().height;
-        weatherRowEl.style.height = restRowH + 'px';
-        weatherRowEl.style.flexShrink = '0';
-      }
-      // PC only: same for the block's width. Celsius and Fahrenheit fit the row to within a fraction of
-      // a pixel of each other, so the block's left edge moved by that fraction, and the browser then drew
-      // the whole block (LONDON, the time, the temperature) up to 1px to the left or right. A fixed width
-      // keeps the block's box identical in both states.
-      if (isPC && stationEl) {
-        if (!tempHovering || restStationW === null) restStationW = stationEl.getBoundingClientRect().width;
-        stationEl.style.width = restStationW + 'px';
       }
 
       // PC only: apply the proportional scale (keeps the existing 3px downward nudge)
