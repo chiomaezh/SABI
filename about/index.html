@@ -720,6 +720,151 @@
     @media (prefers-reduced-motion: no-preference) {
       .rise-panel { will-change: transform; }
     }
+
+    /* ── +bureau (white, full-bleed) ──
+       Same footprint as By Appointment: identical vertical padding and a
+       matching minimum height, so the two bands feel like a pair. */
+    .bureau-section {
+      position: relative;
+      overflow: hidden;
+      background: #fff;
+      color: var(--text);
+      padding-top: 5.5rem;
+      padding-bottom: 5.5rem;
+      min-height: var(--bureau-h, 22.5rem);
+    }
+    .bureau-inner {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      min-height: calc(var(--bureau-h, 22.5rem) - 11rem);
+    }
+    .bureau-left {
+      flex: 0 0 33%;
+      max-width: 33%;
+      align-self: flex-start;
+    }
+    .bureau-left .section-title { margin-bottom: 3.4rem; }
+    .bureau-text {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.9;
+      color: var(--text);
+    }
+    .bureau-enter {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      position: relative;
+      z-index: 2;
+    }
+    /* The drifting asterisk: same size as on the bureau homepage. It sits
+       above the text and passes over it, inverting what's underneath
+       (white source + difference = black on white, light over dark type). */
+    .bureau-star {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 1;
+      width: 10.83vh;
+      aspect-ratio: 1;
+      pointer-events: none;
+      color: #fff;
+      mix-blend-mode: difference;
+      will-change: transform;
+    }
+    .bureau-star svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: currentColor;
+    }
+    @media (max-width: 1000px) {
+      .bureau-star { width: min(13.65vw, 56px); }
+    }
+    @media (max-width: 650px) {
+      .bureau-section { --bureau-h: 37rem; }
+      .bureau-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 2.5rem;
+      }
+      .bureau-left { flex: 1 1 auto; max-width: 100%; }
+      .bureau-enter { align-self: flex-end; }
+    }
+    @media (min-width: 651px) and (not ((orientation: landscape) and (max-height: 500px))) {
+      .bureau-text { font-size: 16.5px; }
+    }
+
+    /* ── +bureau lightbox ── drops down from the top, like the bureau site's own */
+    .bureau-lb {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      background: #170006;
+      color: var(--bg);
+      visibility: hidden;
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path .5s cubic-bezier(.7, 0, .2, 1), visibility 0s .5s;
+    }
+    .bureau-lb.on {
+      visibility: visible;
+      clip-path: inset(0 0 0 0);
+      transition: clip-path .5s cubic-bezier(.7, 0, .2, 1), visibility 0s;
+    }
+    .bureau-lb-bar {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 44px;
+      padding: 0 2.5rem;
+    }
+    .bureau-lb-bar a,
+    .bureau-lb-close {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    .bureau-lb-bar a { text-decoration: none; opacity: .55; }
+    .bureau-lb-bar a:hover { opacity: 1; }
+    .bureau-lb-close { display: inline-flex; align-items: center; gap: 8px; }
+    .bureau-lb-close span { font-size: 16px; line-height: 1; }
+    .bureau-lb-frame {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      border: 0;
+      background: var(--bg);
+    }
+    html.bureau-lb-open { overflow: hidden; }
+    /* the asterisk cursor can't track the pointer inside the iframe, so it steps aside there */
+    html.bureau-lb-frame-hover .sabi-cursor.sabi-cursor,
+    html.bureau-lb-frame-hover .sabi-note.sabi-note { opacity: 0 !important; }
+    @media (max-width: 650px) {
+      .bureau-lb-bar { padding: 0 1.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bureau-lb, .bureau-lb.on { transition: none; }
+    }
   </style>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9ZHK592471"></script>
@@ -863,6 +1008,21 @@
 <div class="rise-panel">
   <div class="full-divider"></div>
 
+  <!-- ── Section: +bureau (white, full-bleed) ── -->
+  <section class="bureau-section" id="bureau">
+    <div class="bureau-star" id="bureauStar" aria-hidden="true"></div>
+    <div class="container-wide bureau-inner">
+      <div class="bureau-left">
+        <h2 class="section-title">+bureau</h2>
+        <p class="bureau-text">A curated directory of people, companies, services and resources to support consumer brands in the masstige to luxury segment.</p>
+      </div>
+      <a href="https://bureau.sabi.london" class="bureau-enter" id="bureauEnter" target="_blank" rel="noopener">Enter →</a>
+    </div>
+  </section>
+</div>
+<div class="rise-panel">
+  <div class="full-divider"></div>
+
   <!-- ── Section: By Appointment (dark, full-bleed) ── -->
   <section class="by-appointment">
     <div class="container-wide ba-inner">
@@ -943,6 +1103,15 @@
   </div>
 </div>
 
+</div>
+
+<!-- ── +bureau lightbox ── -->
+<div class="lightbox-overlay bureau-lb" id="bureauLb" role="dialog" aria-modal="true" aria-label="+bureau" aria-hidden="true">
+  <div class="bureau-lb-bar">
+    <a class="bureau-lb-ext" href="https://bureau.sabi.london" target="_blank" rel="noopener">Open in new tab ↗</a>
+    <button type="button" class="bureau-lb-close" id="bureauLbClose">Close <span aria-hidden="true">×</span></button>
+  </div>
+  <iframe class="bureau-lb-frame" id="bureauLbFrame" title="+bureau" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write"></iframe>
 </div>
 
 <script>
@@ -1077,6 +1246,117 @@
 
   baInit();
   window.addEventListener('resize', matchBaColumnWidths);
+</script>
+<script>
+  // ── +bureau: drifting asterisk + lightbox ──
+  (function () {
+    var sec = document.getElementById('bureau');
+    var star = document.getElementById('bureauStar');
+    if (!sec || !star) return;
+
+    // Same six-petal asterisk as the bureau homepage
+    var PETAL = 'M-19 0C-19-100-43-150-43-225C-43-285-28-309 0-309C28-309 43-285 43-225C43-150 19-100 19 0Z';
+    var petals = '';
+    for (var i = 0; i < 6; i++) petals += '<path transform="rotate(' + (i * 60) + ')" d="' + PETAL + '"/>';
+    star.innerHTML = '<svg viewBox="-330 -330 660 660" xmlns="http://www.w3.org/2000/svg">' + petals +
+      '<polygon points="0,-62 54,-31 54,31 0,62 -54,31 -54,-31"/></svg>';
+    var svg = star.firstChild;
+
+    // Slow, steady drift along a gently wandering heading, rebounding off
+    // the edges of the section. Speeds match the bureau homepage.
+    var REST = 28.8;      // px per second
+    var SPIN = 7.2;       // degrees per second
+    var W = 0, H = 0, R = 0;
+    var x = 0, y = 0, h = Math.random() * Math.PI * 2, hv = 0, ang = 0;
+    var last = 0, raf = 0, placed = false;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function measure() {
+      W = sec.clientWidth; H = sec.clientHeight; R = star.offsetWidth / 2;
+      var rb = R * 0.94;   // arm tips sit just inside the box, so it can touch the edges
+      if (!placed && W && H) {
+        x = W * (0.55 + Math.random() * 0.3);
+        y = H * (0.3 + Math.random() * 0.4);
+        placed = true;
+      }
+      x = Math.max(rb, Math.min(W - rb, x));
+      y = Math.max(rb, Math.min(H - rb, y));
+      draw();
+    }
+
+    function draw() {
+      star.style.transform = 'translate3d(' + (x - R).toFixed(2) + 'px,' + (y - R).toFixed(2) + 'px,0)';
+      svg.style.transform = 'rotate(' + ang.toFixed(1) + 'deg)';
+    }
+
+    function step(t) {
+      raf = requestAnimationFrame(step);
+      var dt = Math.min((t - (last || t)) / 1000, 0.05);
+      last = t;
+      var rb = R * 0.94;
+
+      hv += (-hv * 0.5 + (Math.random() - 0.5) * 1.5) * dt;
+      hv = Math.max(-0.4, Math.min(0.4, hv));
+      h += hv * dt;
+      x += Math.cos(h) * REST * dt;
+      y += Math.sin(h) * REST * dt;
+
+      // rebound: mirror the heading off the edge, with a little random give
+      var vx = Math.cos(h), vy = Math.sin(h), hit = false;
+      if (x > W - rb) { x = W - rb; if (vx > 0) { vx = -vx; hit = true; } }
+      else if (x < rb) { x = rb; if (vx < 0) { vx = -vx; hit = true; } }
+      if (y > H - rb) { y = H - rb; if (vy > 0) { vy = -vy; hit = true; } }
+      else if (y < rb) { y = rb; if (vy < 0) { vy = -vy; hit = true; } }
+      if (hit) { h = Math.atan2(vy, vx) + (Math.random() - 0.5) * 0.5; hv = 0; }
+
+      ang += SPIN * dt;
+      draw();
+    }
+
+    function start() { if (!raf && !reduce.matches) { last = 0; raf = requestAnimationFrame(step); } }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+
+    measure();
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(sec);
+    else window.addEventListener('resize', measure);
+
+    // only animate while the section is on screen
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }).observe(sec);
+    } else start();
+    reduce.addEventListener && reduce.addEventListener('change', function () { reduce.matches ? stop() : start(); });
+
+    // ── Lightbox ──
+    var lb = document.getElementById('bureauLb');
+    var frame = document.getElementById('bureauLbFrame');
+    var closeBtn = document.getElementById('bureauLbClose');
+    var enter = document.getElementById('bureauEnter');
+    var root = document.documentElement;
+    var URL_ = 'https://bureau.sabi.london';
+
+    function openLb(e) {
+      if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return;   // let modified clicks open a tab
+      if (e) e.preventDefault();
+      if (!frame.getAttribute('src')) frame.setAttribute('src', URL_);
+      lb.setAttribute('aria-hidden', 'false');
+      root.classList.add('bureau-lb-open');
+      lb.classList.add('on');
+      setTimeout(function () { closeBtn.focus({ preventScroll: true }); }, 50);
+    }
+    function closeLb() {
+      lb.classList.remove('on');
+      lb.setAttribute('aria-hidden', 'true');
+      root.classList.remove('bureau-lb-open', 'bureau-lb-frame-hover');
+      enter.focus({ preventScroll: true });
+    }
+    enter.addEventListener('click', openLb);
+    closeBtn.addEventListener('click', closeLb);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+    });
+    frame.addEventListener('mouseenter', function () { root.classList.add('bureau-lb-frame-hover'); });
+    frame.addEventListener('mouseleave', function () { root.classList.remove('bureau-lb-frame-hover'); });
+  })();
 </script>
 <script>
   // ── Rise panels: subtle parallax overlap on scroll ──
