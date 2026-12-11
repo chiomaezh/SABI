@@ -708,6 +708,18 @@
       .industry-list   { font-size: 16.5px; }    /* Who We Work With, was 17px */
       .ba-text         { font-size: 16.5px; }    /* By Appointment text, was 17px */
     }
+
+    /* ── Rise panels (parallax overlap) ──
+       Each panel is an opaque sheet stacked above the one before it.
+       As a panel leaves the top of the screen it drifts slightly slower
+       than the scroll, so the next panel glides up over its bottom edge. */
+    .rise-panel {
+      position: relative;
+      background: var(--bg);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .rise-panel { will-change: transform; }
+    }
   </style>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9ZHK592471"></script>
@@ -728,6 +740,7 @@
 </head>
 <body>
 <div class="page">
+<div class="rise-panel">
 
   <div class="container site-header-wrap">
     <header class="site-header">
@@ -779,6 +792,8 @@
     </div>
   </div>
 
+</div>
+<div class="rise-panel">
   <div class="full-divider"></div>
 
   <!-- ── Section 3: What We Do (dark, full-bleed) ── -->
@@ -819,6 +834,8 @@
     <div class="wwd-divider"></div>
   </section>
 
+</div>
+<div class="rise-panel">
   <div class="full-divider"></div>
 
   <!-- ── Section: Who We Work With ── -->
@@ -844,6 +861,8 @@
     </div>
   </div>
 
+</div>
+<div class="rise-panel">
   <div class="full-divider"></div>
 
   <!-- ── Section: By Appointment (dark, full-bleed) ── -->
@@ -892,6 +911,8 @@
     </div>
   </section>
 
+</div>
+<div class="rise-panel">
   <div class="full-divider"></div>
 
   <div class="container container--footer">
@@ -922,6 +943,7 @@
       </div>
     </footer>
   </div>
+</div>
 
 </div>
 
@@ -1057,6 +1079,68 @@
 
   baInit();
   window.addEventListener('resize', matchBaColumnWidths);
+</script>
+<script>
+  // ── Rise panels: subtle parallax overlap on scroll ──
+  // Tweak these numbers to taste.
+  const RISE = {
+    maxLift: 72,        // most a panel lags behind the scroll, in px (desktop)
+    maxLiftMobile: 44,  // same, for narrow screens
+    start: 0.65,        // begins once a panel's bottom edge is 65% down the screen
+    range: 0.55         // reaches full lag after scrolling 55% of a screen further
+  };
+
+  (function () {
+    const panels = Array.from(document.querySelectorAll('.rise-panel'));
+    if (panels.length < 2) return;
+    panels.forEach((p, i) => { p.style.zIndex = i + 1; });
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let bottoms = [];
+    let queued = false;
+
+    // Layout positions (offsetTop ignores transforms, so no feedback loop).
+    function measure() {
+      bottoms = panels.map((p) => p.offsetTop + p.offsetHeight);
+      queue();
+    }
+
+    function paint() {
+      queued = false;
+      const vh = window.innerHeight;
+      const cap = window.innerWidth < 651 ? RISE.maxLiftMobile : RISE.maxLift;
+      const startLine = vh * RISE.start;
+      const range = vh * RISE.range;
+      const scrollY = window.scrollY;
+
+      // The last panel (footer) never lags; nothing comes after it.
+      for (let i = 0; i < panels.length - 1; i++) {
+        let lift = 0;
+        if (!reduce.matches) {
+          let t = (startLine - (bottoms[i] - scrollY)) / range;
+          t = Math.min(1, Math.max(0, t));
+          lift = cap * t * t * (3 - 2 * t);   // eases in and out
+        }
+        panels[i].style.transform = lift > 0.05
+          ? 'translate3d(0,' + lift.toFixed(2) + 'px,0)'
+          : '';
+      }
+    }
+
+    function queue() {
+      if (!queued) { queued = true; requestAnimationFrame(paint); }
+    }
+
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', measure);
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(measure);
+      panels.forEach((p) => ro.observe(p));
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    if (reduce.addEventListener) reduce.addEventListener('change', queue);
+    measure();
+  })();
 </script>
   <!-- ═══════════ Custom cursor: asterisk (experimental) ═══════════
        Mouse / trackpad only (phones and tablets are untouched).
