@@ -721,13 +721,13 @@
       .rise-panel { will-change: transform; }
     }
 
-    /* ── +bureau (white, full-bleed) ──
+    /* ── +bureau (off-white, full-bleed) ──
        Same footprint as By Appointment: identical vertical padding and a
        matching minimum height, so the two bands feel like a pair. */
     .bureau-section {
       position: relative;
       overflow: hidden;
-      background: #fff;
+      background: var(--bg);
       color: var(--text);
       padding-top: 5.5rem;
       padding-bottom: 5.5rem;
@@ -736,15 +736,15 @@
     .bureau-inner {
       position: relative;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 2rem;
+      justify-content: center;
+      align-items: flex-start;
       min-height: calc(var(--bureau-h, 22.5rem) - 11rem);
     }
     .bureau-left {
-      flex: 0 0 33%;
+      flex: 0 1 33%;
+      min-width: 20rem;
       max-width: 33%;
-      align-self: flex-start;
+      text-align: center;
     }
     .bureau-left .section-title { margin-bottom: 3.4rem; }
     .bureau-text {
@@ -763,7 +763,9 @@
       color: var(--text);
       text-decoration: underline;
       text-underline-offset: 4px;
-      position: relative;
+      position: absolute;
+      right: 2.5rem;
+      bottom: 0;
       z-index: 2;
     }
     /* The drifting asterisk: same size as on the bureau homepage. It sits
@@ -777,8 +779,7 @@
       width: 10.83vh;
       aspect-ratio: 1;
       pointer-events: none;
-      color: #fff;
-      mix-blend-mode: difference;
+      color: #000;
       will-change: transform;
     }
     .bureau-star svg {
@@ -792,78 +793,11 @@
     }
     @media (max-width: 650px) {
       .bureau-section { --bureau-h: 37rem; }
-      .bureau-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 2.5rem;
-      }
-      .bureau-left { flex: 1 1 auto; max-width: 100%; }
-      .bureau-enter { align-self: flex-end; }
+      .bureau-left { flex: 1 1 auto; min-width: 0; max-width: 100%; }
+      .bureau-enter { right: 1.5rem; }
     }
     @media (min-width: 651px) and (not ((orientation: landscape) and (max-height: 500px))) {
       .bureau-text { font-size: 16.5px; }
-    }
-
-    /* ── +bureau lightbox ── drops down from the top, like the bureau site's own */
-    .bureau-lb {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      background: #170006;
-      color: var(--bg);
-      visibility: hidden;
-      clip-path: inset(0 0 100% 0);
-      transition: clip-path .5s cubic-bezier(.7, 0, .2, 1), visibility 0s .5s;
-    }
-    .bureau-lb.on {
-      visibility: visible;
-      clip-path: inset(0 0 0 0);
-      transition: clip-path .5s cubic-bezier(.7, 0, .2, 1), visibility 0s;
-    }
-    .bureau-lb-bar {
-      flex: 0 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 44px;
-      padding: 0 2.5rem;
-    }
-    .bureau-lb-bar a,
-    .bureau-lb-close {
-      font-family: var(--font-mono);
-      font-weight: 300;
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--bg);
-      background: none;
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-    }
-    .bureau-lb-bar a { text-decoration: none; opacity: .55; }
-    .bureau-lb-bar a:hover { opacity: 1; }
-    .bureau-lb-close { display: inline-flex; align-items: center; gap: 8px; }
-    .bureau-lb-close span { font-size: 16px; line-height: 1; }
-    .bureau-lb-frame {
-      flex: 1 1 auto;
-      width: 100%;
-      min-height: 0;
-      border: 0;
-      background: var(--bg);
-    }
-    html.bureau-lb-open { overflow: hidden; }
-    /* the asterisk cursor can't track the pointer inside the iframe, so it steps aside there */
-    html.bureau-lb-frame-hover .sabi-cursor.sabi-cursor,
-    html.bureau-lb-frame-hover .sabi-note.sabi-note { opacity: 0 !important; }
-    @media (max-width: 650px) {
-      .bureau-lb-bar { padding: 0 1.5rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .bureau-lb, .bureau-lb.on { transition: none; }
     }
   </style>
   <!-- Google tag (gtag.js) -->
@@ -1006,22 +940,20 @@
 
 </div>
 <div class="rise-panel">
-  <div class="full-divider"></div>
 
-  <!-- ── Section: +bureau (white, full-bleed) ── -->
+  <!-- ── Section: +bureau (off-white, full-bleed) ── -->
   <section class="bureau-section" id="bureau">
     <div class="bureau-star" id="bureauStar" aria-hidden="true"></div>
     <div class="container-wide bureau-inner">
       <div class="bureau-left">
         <h2 class="section-title">+bureau</h2>
-        <p class="bureau-text">A curated directory of people, companies, services and resources to support consumer brands in the masstige to luxury segment.</p>
+        <p class="bureau-text">A curated platform supporting consumer brands in the masstige to luxury segment, with a directory of people, companies, services and resources.</p>
       </div>
-      <a href="https://bureau.sabi.london" class="bureau-enter" id="bureauEnter" target="_blank" rel="noopener">Enter →</a>
+      <a href="https://bureau.sabi.london" class="bureau-enter" id="bureauEnter">Enter →</a>
     </div>
   </section>
 </div>
 <div class="rise-panel">
-  <div class="full-divider"></div>
 
   <!-- ── Section: By Appointment (dark, full-bleed) ── -->
   <section class="by-appointment">
@@ -1104,16 +1036,6 @@
 </div>
 
 </div>
-
-<!-- ── +bureau lightbox ── -->
-<div class="lightbox-overlay bureau-lb" id="bureauLb" role="dialog" aria-modal="true" aria-label="+bureau" aria-hidden="true">
-  <div class="bureau-lb-bar">
-    <a class="bureau-lb-ext" href="https://bureau.sabi.london" target="_blank" rel="noopener">Open in new tab ↗</a>
-    <button type="button" class="bureau-lb-close" id="bureauLbClose">Close <span aria-hidden="true">×</span></button>
-  </div>
-  <iframe class="bureau-lb-frame" id="bureauLbFrame" title="+bureau" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write"></iframe>
-</div>
-
 <script>
   const menuBtn = document.getElementById('menuBtn');
   const menuAccordion = document.getElementById('menuAccordion');
@@ -1248,13 +1170,15 @@
   window.addEventListener('resize', matchBaColumnWidths);
 </script>
 <script>
-  // ── +bureau: drifting asterisk + lightbox ──
+  // ── +bureau: drifting asterisk (same rules as the +bureau homepage) ──
+  // Drifts and rebounds off the section edges and off every line of words and the Enter link;
+  // trace a circle round it with the cursor and it spins like a wheel; sweep the cursor
+  // through the space near it and it is carried along; words never sit under it.
   (function () {
     var sec = document.getElementById('bureau');
     var star = document.getElementById('bureauStar');
     if (!sec || !star) return;
 
-    // Same six-petal asterisk as the bureau homepage
     var PETAL = 'M-19 0C-19-100-43-150-43-225C-43-285-28-309 0-309C28-309 43-285 43-225C43-150 19-100 19 0Z';
     var petals = '';
     for (var i = 0; i < 6; i++) petals += '<path transform="rotate(' + (i * 60) + ')" d="' + PETAL + '"/>';
@@ -1262,100 +1186,173 @@
       '<polygon points="0,-62 54,-31 54,31 0,62 -54,31 -54,-31"/></svg>';
     var svg = star.firstChild;
 
-    // Slow, steady drift along a gently wandering heading, rebounding off
-    // the edges of the section. Speeds match the bureau homepage.
-    var REST = 28.8;      // px per second
-    var SPIN = 7.2;       // degrees per second
-    var W = 0, H = 0, R = 0;
-    var x = 0, y = 0, h = Math.random() * Math.PI * 2, hv = 0, ang = 0;
-    var last = 0, raf = 0, placed = false;
+    var REST = 28.8, EVAC = 45, PAD = 1.4;
+    var W = 0, H = 0, R = 0, placed = false;
+    var f = { x: 0, y: 0, vx: 0, vy: 0, h: Math.random() * 6.2832, hv: 0, ang: 0, om: 7.2,
+              pm: null, pt: 0, ms: -1, mr: 0, evac: null };
+    var mouse = null, last = 0, raf = 0;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    function measure() {
-      W = sec.clientWidth; H = sec.clientHeight; R = star.offsetWidth / 2;
-      var rb = R * 0.94;   // arm tips sit just inside the box, so it can touch the edges
-      if (!placed && W && H) {
-        x = W * (0.55 + Math.random() * 0.3);
-        y = H * (0.3 + Math.random() * 0.4);
-        placed = true;
-      }
-      x = Math.max(rb, Math.min(W - rb, x));
-      y = Math.max(rb, Math.min(H - rb, y));
-      draw();
+    function obstacles() {
+      var sr = sec.getBoundingClientRect(), obs = [];
+      [].forEach.call(sec.querySelectorAll('.bureau-left .section-title, .bureau-text'), function (n) {
+        var rg = document.createRange(); rg.selectNodeContents(n);
+        [].forEach.call(rg.getClientRects(), function (c) {
+          if (c.width > 1 && c.height > 1) obs.push({ l: c.left - sr.left, r: c.right - sr.left, t: c.top - sr.top, b: c.bottom - sr.top, p: PAD });
+        });
+      });
+      var en = document.getElementById('bureauEnter');
+      if (en) { var q = en.getBoundingClientRect(); if (q.width > 0) obs.push({ l: q.left - sr.left, r: q.right - sr.left, t: q.top - sr.top, b: q.bottom - sr.top, p: PAD }); }
+      return obs;
     }
 
     function draw() {
-      star.style.transform = 'translate3d(' + (x - R).toFixed(2) + 'px,' + (y - R).toFixed(2) + 'px,0)';
-      svg.style.transform = 'rotate(' + ang.toFixed(1) + 'deg)';
+      star.style.transform = 'translate3d(' + (f.x - R).toFixed(2) + 'px,' + (f.y - R).toFixed(2) + 'px,0)';
+      svg.style.transform = 'rotate(' + f.ang.toFixed(1) + 'deg)';
+    }
+
+    function measure() {
+      W = sec.clientWidth; H = sec.clientHeight; R = star.offsetWidth / 2;
+      var rb = R * 0.94;
+      if (!placed && W && H) {
+        // start in a free spot, away from the words
+        var obs = obstacles(), best = null;
+        for (var k = 0; k < 60 && !best; k++) {
+          var px = rb + Math.random() * Math.max(0, W - 2 * rb), py = rb + Math.random() * Math.max(0, H - 2 * rb);
+          if (obs.every(function (o) { return gapOf(o, px, py) >= 1; })) best = { x: px, y: py };
+        }
+        f.x = best ? best.x : W * 0.8; f.y = best ? best.y : H * 0.5;
+        placed = true;
+      }
+      f.x = Math.max(rb, Math.min(W - rb, f.x));
+      f.y = Math.max(rb, Math.min(H - rb, f.y));
+      draw();
+    }
+
+    function gapOf(o, x, y) {
+      var qx = Math.max(o.l, Math.min(o.r, x)), qy = Math.max(o.t, Math.min(o.b, y));
+      return Math.hypot(x - qx, y - qy) - (R + o.p);
     }
 
     function step(t) {
       raf = requestAnimationFrame(step);
-      var dt = Math.min((t - (last || t)) / 1000, 0.05);
-      last = t;
-      var rb = R * 0.94;
+      var dt = Math.min((t - (last || t)) / 1000, 0.05); last = t;
+      var rad = R, rb = R * 0.94, obs = obstacles();
+      var x0 = rb, x1 = W - rb, y0 = rb, y1 = H - rb;
+      if (x1 < x0) x0 = x1 = (x0 + x1) / 2;
+      if (y1 < y0) y0 = y1 = (y0 + y1) / 2;
 
-      hv += (-hv * 0.5 + (Math.random() - 0.5) * 1.5) * dt;
-      hv = Math.max(-0.4, Math.min(0.4, hv));
-      h += hv * dt;
-      x += Math.cos(h) * REST * dt;
-      y += Math.sin(h) * REST * dt;
+      // resting drift along a gently wandering heading
+      f.hv += (-f.hv * 0.5 + (Math.random() - 0.5) * 1.5) * dt;
+      f.hv = Math.max(-0.4, Math.min(0.4, f.hv)); f.h += f.hv * dt;
+      var dvx = Math.cos(f.h) * REST, dvy = Math.sin(f.h) * REST, pushed = false;
 
-      // rebound: mirror the heading off the edge, with a little random give
-      var vx = Math.cos(h), vy = Math.sin(h), hit = false;
-      if (x > W - rb) { x = W - rb; if (vx > 0) { vx = -vx; hit = true; } }
-      else if (x < rb) { x = rb; if (vx < 0) { vx = -vx; hit = true; } }
-      if (y > H - rb) { y = H - rb; if (vy > 0) { vy = -vy; hit = true; } }
-      else if (y < rb) { y = rb; if (vy < 0) { vy = -vy; hit = true; } }
-      if (hit) { h = Math.atan2(vy, vx) + (Math.random() - 0.5) * 0.5; hv = 0; }
+      // spin: trace a circle round it and it is dragged round like a wheel
+      var spinTo = null;
+      if (mouse) {
+        var svx = mouse.x - f.x, svy = mouse.y - f.y, sdd = Math.sqrt(svx * svx + svy * svy);
+        if (sdd < rad + 110 && sdd > rad * 0.25) {
+          if (mouse.s !== f.ms) {
+            if (f.pm) {
+              var dth = Math.atan2(f.pm[0] * svy - f.pm[1] * svx, f.pm[0] * svx + f.pm[1] * svy), dtm = (t - f.pt) / 1000;
+              if (Math.abs(dth) < 1.3 && dtm > 0) { f.mr = f.mr * 0.7 + (dth * 57.3 / dtm) * 0.3; spinTo = Math.max(-150, Math.min(150, f.mr * 0.8)); }
+            }
+            f.pm = [svx, svy]; f.pt = t; f.ms = mouse.s;
+          }
+        } else { f.pm = null; f.mr = 0; }
+      } else { f.pm = null; f.mr = 0; }
+      if (spinTo !== null) f.om += (spinTo - f.om) * Math.min(1, dt * 4);
+      else f.om += (7.2 - f.om) * Math.min(1, dt * 0.45);
+      f.ang += f.om * dt;
 
-      ang += SPIN * dt;
+      // tide: the empty space is water; the cursor carries it along
+      if (mouse && mouse.t) {
+        var tx = f.x - mouse.x, ty = f.y - mouse.y, td = Math.sqrt(tx * tx + ty * ty), TR = rad * 4, live = Math.max(0, 1 - (t - mouse.t) / 140);
+        if (td < TR && live > 0) {
+          var fall = 1 - td / TR, tvx = mouse.vx * live, tvy = mouse.vy * live, tm = Math.hypot(tvx, tvy), cap = 170;
+          if (tm > cap) { tvx *= cap / tm; tvy *= cap / tm; }
+          dvx += tvx * (0.25 + 0.5 * fall); dvy += tvy * (0.25 + 0.5 * fall); pushed = tm > 2;
+        }
+      }
+
+      // words over the star, or wedged in a slot too narrow: carried gently to the nearest free space
+      var evacuating = false, worst = obs.reduce(function (m, o) { return Math.min(m, gapOf(o, f.x, f.y)); }, 1e9);
+      var wn = [], wedged = false;
+      obs.forEach(function (o) {
+        if (gapOf(o, f.x, f.y) < 0) {
+          var qx = Math.max(o.l, Math.min(o.r, f.x)), qy = Math.max(o.t, Math.min(o.b, f.y)), wd = Math.hypot(f.x - qx, f.y - qy);
+          if (wd > 0) wn.push([(f.x - qx) / wd, (f.y - qy) / wd]);
+        }
+      });
+      for (var wi = 0; wi < wn.length && !wedged; wi++) for (var wj = wi + 1; wj < wn.length; wj++) if (wn[wi][0] * wn[wj][0] + wn[wi][1] * wn[wj][1] < -0.5) { wedged = true; break; }
+      if (worst < -6 || wedged || (f.evac && worst < 0.5)) {
+        var isFree = function (x, y) { return x >= x0 - 0.5 && x <= x1 + 0.5 && y >= y0 - 0.5 && y <= y1 + 0.5 && obs.every(function (o) { return gapOf(o, x, y) >= 1; }); };
+        if (!f.evac || !isFree(f.evac.x, f.evac.y)) {
+          var best = null, bd = 1e9, tryPt = function (x, y) {
+            x = Math.max(x0, Math.min(x1, x)); y = Math.max(y0, Math.min(y1, y));
+            var d = Math.hypot(x - f.x, y - f.y); if (d < bd && isFree(x, y)) { bd = d; best = { x: x, y: y }; }
+          };
+          obs.forEach(function (o) { var nd = rad + o.p + 2; tryPt(o.l - nd, f.y); tryPt(o.r + nd, f.y); tryPt(f.x, o.t - nd); tryPt(f.x, o.b + nd); });
+          if (!best) for (var gx = x0; gx <= x1; gx += 16) for (var gy = y0; gy <= y1; gy += 16) tryPt(gx, gy);
+          f.evac = best;
+        }
+        if (f.evac) {
+          var edx = f.evac.x - f.x, edy = f.evac.y - f.y, edd = Math.hypot(edx, edy);
+          if (edd < 3) f.evac = null;
+          else { evacuating = true; dvx = edx / edd * EVAC; dvy = edy / edd * EVAC; f.vx = dvx; f.vy = dvy; f.h = Math.atan2(edy, edx); f.hv = 0; pushed = false; }
+        }
+      } else f.evac = null;
+
+      var e = Math.min(1, dt * 2.5); f.vx += (dvx - f.vx) * e; f.vy += (dvy - f.vy) * e;
+      if (pushed) f.h = Math.atan2(dvy, dvx);
+      f.x += f.vx * dt; f.y += f.vy * dt;
+
+      function bounce(nx, ny) {
+        var dot = f.vx * nx + f.vy * ny; if (dot >= 0) return;
+        f.vx -= 2 * dot * nx; f.vy -= 2 * dot * ny; f.h = Math.atan2(f.vy, f.vx) + (Math.random() - 0.5) * 0.5; f.hv = 0;
+        var sp = Math.hypot(f.vx, f.vy) || 1; f.vx = f.vx / sp * REST; f.vy = f.vy / sp * REST;
+      }
+      if (f.x > x1) { f.x = x1; bounce(-1, 0); } else if (f.x < x0) { f.x = x0; bounce(1, 0); }
+      if (f.y > y1) { f.y = y1; bounce(0, -1); } else if (f.y < y0) { f.y = y0; bounce(0, 1); }
+
+      // words and the link: it never goes over them, it rebounds off them
+      if (!evacuating) obs.forEach(function (o) {
+        var qx = Math.max(o.l, Math.min(o.r, f.x)), qy = Math.max(o.t, Math.min(o.b, f.y));
+        var gx = f.x - qx, gy = f.y - qy, gd = Math.sqrt(gx * gx + gy * gy), need = rad + o.p;
+        if (gd === 0) {
+          var c = [[-1, 0, f.x - o.l], [1, 0, o.r - f.x], [0, -1, f.y - o.t], [0, 1, o.b - f.y]], m = c[0];
+          for (var k = 1; k < 4; k++) if (c[k][2] < m[2]) m = c[k];
+          var stp = Math.max(1, 45 * dt); f.x += m[0] * stp; f.y += m[1] * stp; f.vx = m[0] * REST; f.vy = m[1] * REST; f.h = Math.atan2(m[1], m[0]);
+        } else if (gd < need) {
+          var nx = gx / gd, ny = gy / gd, pen = Math.min(need - gd, Math.max(1, 45 * dt));
+          f.x += nx * pen; f.y += ny * pen; bounce(nx, ny);
+        }
+      });
       draw();
     }
 
     function start() { if (!raf && !reduce.matches) { last = 0; raf = requestAnimationFrame(step); } }
     function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
 
+    sec.addEventListener('pointermove', function (e) {
+      var sr = sec.getBoundingClientRect(), n = e.timeStamp, vx = 0, vy = 0, cx = e.clientX - sr.left, cy = e.clientY - sr.top;
+      if (mouse && mouse.t && n > mouse.t) {
+        var dtm = Math.max(8, n - mouse.t) / 1000;
+        vx = (cx - mouse.x) / dtm; vy = (cy - mouse.y) / dtm; vx = mouse.vx * 0.5 + vx * 0.5; vy = mouse.vy * 0.5 + vy * 0.5;
+      }
+      mouse = { x: cx, y: cy, s: (mouse ? mouse.s : 0) + 1, t: n, vx: vx, vy: vy };
+    });
+    sec.addEventListener('pointerleave', function () { mouse = null; });
+
     measure();
     if ('ResizeObserver' in window) new ResizeObserver(measure).observe(sec);
     else window.addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
-    // only animate while the section is on screen
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }).observe(sec);
     } else start();
     reduce.addEventListener && reduce.addEventListener('change', function () { reduce.matches ? stop() : start(); });
-
-    // ── Lightbox ──
-    var lb = document.getElementById('bureauLb');
-    var frame = document.getElementById('bureauLbFrame');
-    var closeBtn = document.getElementById('bureauLbClose');
-    var enter = document.getElementById('bureauEnter');
-    var root = document.documentElement;
-    var URL_ = 'https://bureau.sabi.london';
-
-    function openLb(e) {
-      if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return;   // let modified clicks open a tab
-      if (e) e.preventDefault();
-      if (!frame.getAttribute('src')) frame.setAttribute('src', URL_);
-      lb.setAttribute('aria-hidden', 'false');
-      root.classList.add('bureau-lb-open');
-      lb.classList.add('on');
-      setTimeout(function () { closeBtn.focus({ preventScroll: true }); }, 50);
-    }
-    function closeLb() {
-      lb.classList.remove('on');
-      lb.setAttribute('aria-hidden', 'true');
-      root.classList.remove('bureau-lb-open', 'bureau-lb-frame-hover');
-      enter.focus({ preventScroll: true });
-    }
-    enter.addEventListener('click', openLb);
-    closeBtn.addEventListener('click', closeLb);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
-    });
-    frame.addEventListener('mouseenter', function () { root.classList.add('bureau-lb-frame-hover'); });
-    frame.addEventListener('mouseleave', function () { root.classList.remove('bureau-lb-frame-hover'); });
   })();
 </script>
 <script>
