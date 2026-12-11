@@ -736,17 +736,18 @@
     .bureau-inner {
       position: relative;
       display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
       min-height: calc(var(--bureau-h, 22.5rem) - 11rem);
     }
     .bureau-left {
-      flex: 0 1 33%;
+      flex: 0 0 auto;
+      width: 33%;
       min-width: 20rem;
-      max-width: 33%;
       text-align: center;
     }
-    .bureau-left .section-title { margin-bottom: 3.4rem; }
+    .bureau-left .section-title { margin-bottom: 1.7rem; }
     .bureau-text {
       font-family: var(--font-body);
       font-weight: 400;
@@ -763,9 +764,9 @@
       color: var(--text);
       text-decoration: underline;
       text-underline-offset: 4px;
-      position: absolute;
-      right: 2.5rem;
-      bottom: 0;
+      position: static;
+      margin-top: 1.1333rem;
+      text-align: center;
       z-index: 2;
     }
     /* The drifting asterisk: same size as on the bureau homepage. It sits
@@ -779,7 +780,8 @@
       width: 10.83vh;
       aspect-ratio: 1;
       pointer-events: none;
-      color: #000;
+      color: #fff;
+      mix-blend-mode: difference;
       will-change: transform;
     }
     .bureau-star svg {
@@ -793,8 +795,7 @@
     }
     @media (max-width: 650px) {
       .bureau-section { --bureau-h: 37rem; }
-      .bureau-left { flex: 1 1 auto; min-width: 0; max-width: 100%; }
-      .bureau-enter { right: 1.5rem; }
+      .bureau-left { width: 100%; min-width: 0; }
     }
     @media (min-width: 651px) and (not ((orientation: landscape) and (max-height: 500px))) {
       .bureau-text { font-size: 16.5px; }
@@ -1193,18 +1194,7 @@
     var mouse = null, last = 0, raf = 0;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    function obstacles() {
-      var sr = sec.getBoundingClientRect(), obs = [];
-      [].forEach.call(sec.querySelectorAll('.bureau-left .section-title, .bureau-text'), function (n) {
-        var rg = document.createRange(); rg.selectNodeContents(n);
-        [].forEach.call(rg.getClientRects(), function (c) {
-          if (c.width > 1 && c.height > 1) obs.push({ l: c.left - sr.left, r: c.right - sr.left, t: c.top - sr.top, b: c.bottom - sr.top, p: PAD });
-        });
-      });
-      var en = document.getElementById('bureauEnter');
-      if (en) { var q = en.getBoundingClientRect(); if (q.width > 0) obs.push({ l: q.left - sr.left, r: q.right - sr.left, t: q.top - sr.top, b: q.bottom - sr.top, p: PAD }); }
-      return obs;
-    }
+    function obstacles() { return []; }   // the words are not obstacles: the star floats freely over them
 
     function draw() {
       star.style.transform = 'translate3d(' + (f.x - R).toFixed(2) + 'px,' + (f.y - R).toFixed(2) + 'px,0)';
