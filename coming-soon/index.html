@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://use.typekit.net/bwp0bbg.css">
 
   <title>Coming Soon — SABI</title>
-  <meta name="description" content="Content on the way..." />
+  <meta name="description" content="SABI — coming soon." />
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -117,7 +117,6 @@
       overflow: hidden;
       transition: max-height 0.25s ease;
     }
-    .menu-accordion.open { max-height: 220px; }
     .menu-list {
       display: flex;
       flex-direction: column;
@@ -370,6 +369,13 @@
 
     /* Phone: centre the three lines horizontally */
     @media (max-width: 720px) {
+      /* Phones: no vertical scrolling */
+      html, body {
+        height: 100vh;
+        height: 100svh;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
       .coming-soon {
         align-items: center;
         text-align: center;
@@ -479,27 +485,37 @@
   const menuBtn = document.getElementById('menuBtn');
   const menuAccordion = document.getElementById('menuAccordion');
 
+  // The menu's height and the page padding that gives that height back are both
+  // animated, so they must start in the same style recalculation, from the same
+  // numbers. Everything is therefore written first (no layout reads in between),
+  // and the .open class no longer carries its own max-height target (that used to
+  // start a 0 -> 220px transition that was then restarted at the real height,
+  // leaving the two animations a few frames apart and the footer bobbing).
+  const page = document.querySelector('.page');
+
   menuBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    const isOpen = menuAccordion.classList.toggle('open');
-    menuBtn.classList.toggle('open', isOpen);
-    menuBtn.setAttribute('aria-expanded', isOpen);
-    const page = document.querySelector('.page');
-    page.classList.toggle('menu-open', isOpen);
-    syncMenuHeight();
+    const willOpen = !menuAccordion.classList.contains('open');
+    if (willOpen) {
+      // scrollHeight is the full content height even while max-height is 0
+      const h = menuAccordion.scrollHeight;
+      page.style.setProperty('--menu-h', h + 'px');
+      menuAccordion.style.maxHeight = h + 'px';
+    } else {
+      menuAccordion.style.maxHeight = '0px';
+    }
+    menuAccordion.classList.toggle('open', willOpen);
+    menuBtn.classList.toggle('open', willOpen);
+    menuBtn.setAttribute('aria-expanded', willOpen);
+    page.classList.toggle('menu-open', willOpen);
   });
 
-  // The menu opens to its exact height (instead of an oversized max-height), so the
-  // padding change on phones can run in step with it and the footer never bounces.
+  // Keep the numbers right if the window changes size while the menu is open
   function syncMenuHeight() {
-    const page = document.querySelector('.page');
-    if (menuAccordion.classList.contains('open')) {
-      const h = menuAccordion.scrollHeight;
-      menuAccordion.style.maxHeight = h + 'px';
-      page.style.setProperty('--menu-h', h + 'px');
-    } else {
-      menuAccordion.style.maxHeight = '';
-    }
+    if (!menuAccordion.classList.contains('open')) return;
+    const h = menuAccordion.scrollHeight;
+    menuAccordion.style.maxHeight = h + 'px';
+    page.style.setProperty('--menu-h', h + 'px');
   }
   window.addEventListener('resize', syncMenuHeight);
 </script>
