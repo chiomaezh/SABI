@@ -257,7 +257,7 @@
     .lightbox-content .form-success {
       margin: 60px 0 0;
       font-family: var(--font-mono);
-      font-size: 17px;
+      font-size: 16px;
       letter-spacing: 1.8px;
       text-transform: uppercase;
     }
@@ -313,6 +313,19 @@
 
     .lightbox-form input::placeholder {
       color: rgba(250, 251, 227, 0.55);
+    }
+
+    /* Name field: owners text throughout (placeholder and typed name), same size as before.
+       Number field: owners text lowercase placeholder only; the digits stay in gemeli mono. */
+    .lightbox-form input[name="name"] {
+      font-family: var(--font-body);
+      letter-spacing: 0.3px;
+    }
+    .lightbox-form input[name="number"]::placeholder {
+      font-family: var(--font-body);
+      font-weight: 300;
+      letter-spacing: 0.3px;
+      text-transform: lowercase;
     }
 
     /* Area code field: fixed "+" prefix that can't be deleted, only the
@@ -389,6 +402,7 @@
       height: 15px;
       margin-top: 2px;
       border: 1.6px solid var(--bg);
+      border-radius: 3px;
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
@@ -1028,7 +1042,7 @@
         </div>
         <form class="lightbox-form" id="lightboxForm" novalidate>
           <div class="form-field" data-field="name">
-            <input type="text" name="name" placeholder="Name" autocomplete="name" autocorrect="off" spellcheck="false" required>
+            <input type="text" name="name" placeholder="first name" autocomplete="name" autocapitalize="sentences" autocorrect="off" spellcheck="false" required>
             <div class="form-error-msg">Required.</div>
           </div>
           <div class="form-row">
@@ -1040,7 +1054,7 @@
               <div class="form-error-msg">Required.</div>
             </div>
             <div class="form-field form-field--number" data-field="number">
-              <input type="tel" name="number" placeholder="Number" autocomplete="tel-national" inputmode="numeric" required>
+              <input type="tel" name="number" placeholder="number" autocomplete="tel-national" inputmode="numeric" required>
               <div class="form-error-msg">Required.</div>
             </div>
           </div>
@@ -1219,6 +1233,21 @@
       const codeWrap = wrapper.querySelector('.code-input-wrap');
       if (codeWrap) codeWrap.classList.remove('has-error');
       if (wrapper.classList.contains('consent-label')) wrapper.classList.remove('has-error');
+    }
+
+    // Name field: first letter is always a capital as the person types
+    const nameInput = lightboxForm.querySelector('input[name="name"]');
+    if (nameInput) {
+      nameInput.addEventListener('input', () => {
+        const v = nameInput.value;
+        if (!v) return;
+        const cap = v.charAt(0).toUpperCase() + v.slice(1);
+        if (cap !== v) {
+          const a = nameInput.selectionStart, b = nameInput.selectionEnd;
+          nameInput.value = cap;
+          try { nameInput.setSelectionRange(a, b); } catch (e) {}
+        }
+      });
     }
 
     lightboxForm.querySelectorAll('input').forEach((input) => {
