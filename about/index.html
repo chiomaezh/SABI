@@ -839,9 +839,20 @@
     /* PC: text block left-aligned (same width and position), +bureau on its left edge,
        Enter on its right edge. */
     @media (min-width: 651px) {
-      .bureau-left { text-align: left; }
+      /* the text block keeps its width but starts on the left edge of the Who We Work With column */
+      .bureau-left {
+        text-align: left;
+        align-self: flex-start;
+        margin-left: calc(50% - min(336px, 50vw - 24px));
+      }
       .bureau-brand { text-align: left; }
-      .bureau-enter { margin-left: auto; margin-right: 0; }
+      /* Enter stays exactly where it was (right edge of the old, centred text block) */
+      .bureau-enter {
+        position: relative;
+        margin-left: auto;
+        margin-right: 0;
+        left: calc(min(336px, 50vw - 24px) - 50%);
+      }
     }
     .bureau-head-row { position: relative; }
     .bureau-star {
