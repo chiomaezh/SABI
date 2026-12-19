@@ -726,7 +726,7 @@
       position: relative;
       background: #000;
       color: var(--bg);
-      min-height: 20.4rem;
+      min-height: 24.48rem;
       padding: 5.5rem 0;
       display: flex;
       flex-direction: column;
@@ -828,12 +828,21 @@
       text-decoration: underline;
       text-underline-offset: 4px;
       position: static;
-      margin-top: 2.2667rem;
+      display: block;
+      width: fit-content;
+      margin: 2.2667rem auto 0;   /* phone: centred under the paragraph */
       text-align: center;
       z-index: 2;
     }
         /* Asterisk at the top right: its centre lines up with the centre of the +bureau label,
-       and it turns slowly (one full rotation every 8 seconds). */
+       and it turns slowly (one full rotation every 10 seconds). */
+    /* PC: text block left-aligned (same width and position), +bureau on its left edge,
+       Enter on its right edge. */
+    @media (min-width: 651px) {
+      .bureau-left { text-align: left; }
+      .bureau-brand { text-align: left; }
+      .bureau-enter { margin-left: auto; margin-right: 0; }
+    }
     .bureau-head-row { position: relative; }
     .bureau-star {
       position: absolute;
@@ -849,7 +858,7 @@
       width: 100%;
       height: 100%;
       fill: currentColor;
-      animation: bureau-spin 8s linear infinite;
+      animation: bureau-spin 10s linear infinite;
     }
     @keyframes bureau-spin { to { transform: rotate(360deg); } }
     /* PC: the asterisk's right edge lines up with the right edge of the "Start a Project" link
@@ -1033,8 +1042,8 @@
       <div class="bureau-left">
         <h2 class="bureau-brand">+bureau</h2>
         <p class="bureau-text">A curated platform supporting consumer brands in the masstige to luxury segment, with a directory of people, companies, services and resources.</p>
+        <a href="https://bureau.sabi.london" class="bureau-enter" id="bureauEnter">Enter →</a>
       </div>
-      <a href="https://bureau.sabi.london" class="bureau-enter" id="bureauEnter">Enter →</a>
     </div>
   </section>
 </div>
