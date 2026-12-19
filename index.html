@@ -871,10 +871,10 @@
       .site-nav { top: 24px; padding: 36px 20px 14px 20px; width: 33.33vw; }
 
       .site-footer {
-        grid-template-columns: 1fr 1fr;
-        grid-template-areas: "desc weather" "contact weather";
-        align-items: end;
-        gap: 0;
+        grid-template-columns: 1fr auto 1fr;
+        grid-template-areas: "contact desc weather";
+        align-items: start;   /* tops of contact, description and weather all line up */
+        gap: 0 16px;
         padding: 14px 24px;
       }
 
@@ -883,22 +883,34 @@
         grid-area: contact;
         align-items: flex-start;
         transform: none;
-        align-self: end;
+        align-self: start;
+        justify-self: start;
       }
       .footer-col-right {
         grid-area: weather;
         align-items: flex-end;
         transform: none;
-        align-self: end;
+        align-self: start;
+        justify-self: end;
       }
 
+      /* Description: centred at the bottom of the page, two centred lines (broken after
+         "design"), top edge level with the top of the contact and weather blocks.
+         If it ever looks a hair high/low next to them, change --landscape-desc-nudge
+         (e.g. 0.5px or -0.5px). */
       .footer-desc {
-        text-align: left;
+        --landscape-desc-nudge: 0px;
+        grid-area: desc;
+        text-align: center;
         font-size: 12px;
         line-height: 1.15;
-        max-width: 280px;
-        margin: 0 0 16px 0;
-        justify-self: start;
+        max-width: none;
+        white-space: nowrap;
+        margin: 0;
+        justify-self: center;
+        align-self: start;
+        position: relative;
+        top: var(--landscape-desc-nudge);
       }
 
       .contact-block { gap: 4px; text-align: left; }
@@ -973,6 +985,18 @@
         white-space: nowrap;
         font-size: min(15px, calc((100vw - 40px) / 23.3));
       }
+
+      /* Fixed row heights for the weather block. The time's font-size is re-fitted to the
+         LONDON label every second (narrow digits like "01:11" get a bigger font than "01:13"),
+         which used to change the row height, so the whole bottom-anchored footer grew or
+         shrank and pushed the description up/down. With fixed heights (15 + 33 + 23 + two
+         5.5px gaps = 82px) the font can change freely without moving anything. */
+      .station-row { flex: none; }
+      .station-row:nth-child(1) { height: 15px; }
+      .station-row:nth-child(2) { height: 33px; }
+      .station-row:nth-child(3) { height: 23px; }
+      .station-time { line-height: 1; }
+      .station-meta { line-height: 1; }
     }
   </style>
   <!-- Google tag (gtag.js) -->
