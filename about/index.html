@@ -279,8 +279,8 @@
 
     /* Who We Work With gets extra breathing room top and bottom */
     .section--wwt {
-      padding-top: 5rem;
-      padding-bottom: 5rem;
+      padding-top: 5.5rem;
+      padding-bottom: 5.5rem;
     }
 
     /* About section: top padding now matches the Services page's
@@ -751,22 +751,20 @@
       opacity: 0.92;
     }
     .clients-label {
-      position: absolute;
-      left: 2.5rem;
-      bottom: 2rem;
+      text-align: center;
       font-family: var(--font-mono);
       font-weight: 300;
-      font-size: 12px;
+      font-size: 14px;
       line-height: 1.1;
       letter-spacing: 1.3px;
       text-transform: uppercase;
       color: var(--bg);
+      margin-bottom: 1.7rem;
     }
     @media (max-width: 650px) {
       .clients-section { min-height: 26rem; padding: 4rem 0 5rem; }
       .clients-row { gap: 2.5rem 3rem; padding: 0 1.5rem; }
       .client-logo { height: 2rem; max-width: 8.5rem; }
-      .clients-label { left: 1.5rem; bottom: 1.5rem; }
     }
 
     /* ── +bureau (off-white, full-bleed) ──
@@ -992,11 +990,11 @@
 
   <!-- ── Section: Clients (black) ── -->
   <section class="clients-section" id="clients">
+    <div class="clients-label">Clients</div>
     <div class="clients-row">
       <img class="client-logo" src="/clients/leggs.png" alt="L'eggs">
       <img class="client-logo" src="/clients/margot.png" alt="Margot">
     </div>
-    <div class="clients-label">[Selected clients]</div>
   </section>
 </div>
 <div class="rise-panel">
