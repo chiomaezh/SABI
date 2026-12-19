@@ -721,6 +721,54 @@
       .rise-panel { will-change: transform; }
     }
 
+    /* ── Clients (black, centred logo row; label bottom-left) ── */
+    .clients-section {
+      position: relative;
+      background: #000;
+      color: var(--bg);
+      min-height: 34rem;
+      padding: 5.5rem 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .clients-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem 5.5rem;
+      padding: 0 2.5rem;
+    }
+    .client-logo {
+      display: block;
+      height: 2.6rem;
+      width: auto;
+      max-width: 11rem;
+      object-fit: contain;
+      /* logos are shown as flat off-white marks on the black */
+      filter: brightness(0) invert(1);
+      opacity: 0.92;
+    }
+    .clients-label {
+      position: absolute;
+      left: 2.5rem;
+      bottom: 2rem;
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: 12px;
+      line-height: 1.1;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--bg);
+    }
+    @media (max-width: 650px) {
+      .clients-section { min-height: 26rem; padding: 4rem 0 5rem; }
+      .clients-row { gap: 2.5rem 3rem; padding: 0 1.5rem; }
+      .client-logo { height: 2rem; max-width: 8.5rem; }
+      .clients-label { left: 1.5rem; bottom: 1.5rem; }
+    }
+
     /* ── +bureau (off-white, full-bleed) ──
        Same footprint as By Appointment: identical vertical padding and a
        matching minimum height, so the two bands feel like a pair. */
@@ -939,6 +987,17 @@
     </div>
   </div>
 
+</div>
+<div class="rise-panel">
+
+  <!-- ── Section: Clients (black) ── -->
+  <section class="clients-section" id="clients">
+    <div class="clients-row">
+      <img class="client-logo" src="/clients/leggs.png" alt="L'eggs">
+      <img class="client-logo" src="/clients/margot.png" alt="Margot">
+    </div>
+    <div class="clients-label">[Selected clients]</div>
+  </section>
 </div>
 <div class="rise-panel">
 
