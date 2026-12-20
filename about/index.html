@@ -859,9 +859,8 @@
     .bureau-star {
       position: absolute;
       right: 0;
-      --star-size: 68px;           /* phone: matches the homepage asterisk (about 68px at 390px wide) */
-      top: calc(7.7px - var(--star-size) / 2);   /* half the label's line height minus half the asterisk */
-      width: var(--star-size);
+      top: calc(7.7px - 29.155px);   /* half the label's line height minus half the asterisk */
+      width: 58.31px;
       aspect-ratio: 1;
       pointer-events: none;
       color: var(--text);
@@ -877,11 +876,7 @@
     /* PC: the asterisk's right edge lines up with the right edge of the "Start a Project" link
        (the end of the 720px content column used by Who We Work With). */
     @media (min-width: 651px) {
-      /* PC: matches the homepage asterisk (about 105px at 1366 wide, 150px at 1920 wide) */
-      .bureau-star {
-        --star-size: clamp(68px, 7.8vw, 150px);
-        right: calc(50% - min(336px, 50vw - 24px));
-      }
+      .bureau-star { right: calc(50% - min(336px, 50vw - 24px)); }
     }
     @media (prefers-reduced-motion: reduce) {
       .bureau-star svg { animation: none; }
